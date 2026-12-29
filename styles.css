@@ -1,0 +1,19 @@
+.automatio-field {
+	display: block;
+}
+
+.automatio-field .setting-item-control {
+	margin-top: var(--size-4-2);
+}
+
+.automatio-field :is(input, textarea) {
+	width: 100%;
+}
+
+.automatio-problem:empty {
+	display: none;
+}
+
+.automatio-detail {
+	color: var(--text-muted);
+}

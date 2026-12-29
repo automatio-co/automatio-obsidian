@@ -1,0 +1,10 @@
+{
+	"id": "automatio",
+	"name": "Automatio",
+	"version": "1.0.0",
+	"minAppVersion": "1.13.4",
+	"description": "Research a question into your note with sources, save web pages as Markdown, and give selected text to an AI agent with instructions in plain words.",
+	"author": "Automatio",
+	"authorUrl": "https://automatio.ai",
+	"isDesktopOnly": false
+}
