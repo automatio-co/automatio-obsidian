@@ -1,4 +1,5 @@
 import { type App, Notice } from "obsidian";
+import { textOnly } from "./answer";
 import { type AutomatioApi, AutomatioError, type Task, taskUrl } from "./api";
 import { createNote, makeInactive, readNote, replaceLineWith } from "./notes";
 
@@ -34,7 +35,7 @@ export function placeholderOf(task: WaitingTask): string {
 function toBlock(task: Task): string {
 	const link = `[Open the task in Automatio](${taskUrl(task.jobId)})`;
 	if (task.resultWithheld) return `Automatio does not hand this result to other apps. ${link}`;
-	const result = task.result ? makeInactive(task.result.trim()) : "";
+	const result = task.result ? makeInactive(textOnly(task.result)) : "";
 	switch (task.status) {
 		case "completed":
 			return result || `The task ended without a written result. ${link}`;

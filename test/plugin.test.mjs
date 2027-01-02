@@ -66,6 +66,13 @@ test("a slow task is asked for again until its result takes the place of the lin
 	assert.equal(fake.state.calls.length, 9);
 });
 
+test("a remark before the text stays out of the note", async () => {
+	fake.state.result = "I have the facts. Here is the text:\n\n=== TEXT ===\n\nDone: Compare\n";
+	const own = setUp();
+	addTask(own);
+	await until(() => own.app.files.get("Note.md") === DONE);
+});
+
 test("a start whose answer is lost is sent again with the same id: one task", async () => {
 	fake.state.script.push({ drop: true, did: true });
 	const own = setUp();

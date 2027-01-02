@@ -1,4 +1,5 @@
 import { type Editor, type MarkdownFileInfo, Notice, Plugin, requestUrl, TFile } from "obsidian";
+import { MARKER_RULE } from "./answer";
 import { AutomatioApi, type TaskSummary, toWebAddress } from "./api";
 import { PromptModal, TaskPicker, titleOf } from "./modals";
 import { createNote, insertBelow, toPageNote } from "./notes";
@@ -11,9 +12,10 @@ const LONGEST_TEXT = 24_000;
 const RESEARCH_RULES = `Research this on the web. Write the answer in Markdown for a note, in the language of the question:
 - Start with the answer itself. Do not write a title, and do not describe how you worked.
 - Put a link to the source next to each fact that comes from a page.
-- End with the heading "## Sources" and a list of links to the pages you used.`;
+- End with the heading "## Sources" and a list of links to the pages you used.
+- ${MARKER_RULE}`;
 
-const TEXT_RULES = "Give only the result, in Markdown, without a title or remarks about how you worked. The text:";
+const TEXT_RULES = `Give only the result, in Markdown, without a title or remarks about how you worked. ${MARKER_RULE} The text to work on:`;
 
 export default class AutomatioPlugin extends Plugin {
 	settings: AutomatioSettings = DEFAULT_SETTINGS;
